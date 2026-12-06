@@ -5,7 +5,7 @@ iRingo 的[偏好面板](https://nsringo.github.io/preferences/)用于配置已�
 ## 进入设置页面
 
 1. 安装并启用 [TV](./apple-tv) 模块，确保当前版本提供面板配置和本机存储 API。
-2. 在安装模块的设备上保持代理工具运行，确认模块已启用、`nsringo.github.io` 的 HTTPS 解密生效。
+2. 在安装模块的设备上保持代理工具运行，确认模块已启用。模块会将 `nsringo.github.io` 纳入 HTTPS 解密范围，用于面板配置和本机存储 API，无需另行添加该域名。
 3. 点击官网导航栏的「偏好面板」，也可直接用浏览器打开 <https://nsringo.github.io/preferences/>。
 4. 选择显示版本号的 TV 入口进入面板。修改选项后自动保存，重新进入可核对已保存的值。
 

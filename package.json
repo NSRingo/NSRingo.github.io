@@ -5,8 +5,12 @@
   "scripts": {
     "preinstall": "npx -y only-allow pnpm",
     "dev": "rspress dev",
-    "build": "rspress build",
-    "preview": "rspress preview"
+    "build": "rspress build && node scripts/build-preferences.mjs --stamp",
+    "preview": "rspress preview",
+    "preferences:build": "node scripts/build-preferences.mjs",
+    "preferences:check": "node scripts/build-preferences.mjs --check",
+    "preferences:preview": "node scripts/preview-preferences.mjs",
+    "preferences:test": "node --test tests/preferences.test.mjs"
   },
   "dependencies": {
     "@nsnanocat/doc-ui": "^2.4.8",

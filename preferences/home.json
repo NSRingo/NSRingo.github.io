@@ -1,0 +1,56 @@
+{
+  "title": "iRingo",
+  "logo": "assets/iRingo.png",
+  "logoText": "iRingo",
+  "sections": [
+    {
+      "title": "插件",
+      "layout": "grid",
+      "items": [
+        {
+          "name": "TV",
+          "icon": {
+            "src": "assets/TV.png"
+          },
+          "module": "TV"
+        }
+      ]
+    },
+    {
+      "title": "支持与帮助",
+      "layout": "list",
+      "items": [
+        {
+          "name": "官方网站",
+          "icon": {
+            "text": "🏠"
+          },
+          "description": "iRingo 项目与使用说明",
+          "href": "https://nsringo.github.io/",
+          "target": "internal"
+        },
+        {
+          "name": "GitHub 组织",
+          "icon": {
+            "text": "🐙"
+          },
+          "description": "项目与源码",
+          "href": "https://github.com/NSRingo",
+          "target": "_blank"
+        },
+        {
+          "name": "官方论坛",
+          "icon": {
+            "text": "💬"
+          },
+          "description": "交流讨论与问题反馈",
+          "href": "https://github.com/orgs/NSRingo/discussions",
+          "target": "_blank"
+        }
+      ]
+    }
+  ],
+  "footer": [
+    "设置保存在当前代理工具中。使用本地设置前，请将配置类型设为 PersistentStore。"
+  ]
+}

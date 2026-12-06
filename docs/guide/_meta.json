@@ -27,5 +27,6 @@
     "test-flight",
     "private-relay",
     "apple-watch",
-    "box-js"
+    "box-js",
+    "preferences"
 ]

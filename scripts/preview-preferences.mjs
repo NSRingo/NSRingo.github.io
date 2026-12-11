@@ -37,7 +37,7 @@ async function configResponse(resource) {
     body = await readFile(
       path.resolve(
         import.meta.dirname,
-        `../../TV/dist/iRingo.TV${channel === 'dev' ? '.dev' : ''}.PreferencePanes.json`,
+        `../../TV/dist/iRingo.TVKit${channel === 'dev' ? '.dev' : ''}.PreferencePanes.json`,
       ),
       'utf8',
     );

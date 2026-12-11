@@ -88,7 +88,7 @@ export default defineConfig({
         {
           title: "📺 TV",
           routePath: "apple-tv",
-          repo: "NSRingo/TV",
+          repo: "NSRingo/TVKit",
         },
         {
           title: "📰 News",

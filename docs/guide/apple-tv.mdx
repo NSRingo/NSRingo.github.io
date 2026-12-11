@@ -5,7 +5,7 @@ repo: NSRingo/TVKit
 import { Steps, ModuleInstall } from "@theme";
 import _Footer from "./_Footer.md";
 
-# 📺 TV
+# 📺 TVKit
 
 :::warning ⚠️
 
@@ -14,13 +14,13 @@ import _Footer from "./_Footer.md";
 :::
 
 ## 简介
-* 自定义TV app，自选启用的板块、栏目及语言。
+* TVKit 用于自定义 TV app，可配置品牌入口、首页品牌卡片、语言与地区。
 
 ## 解锁步骤
 * 如启用本模块后重新打开`Apple TV`未见生效，可按照下列步骤激活:
     <Steps>
       ### 第 1 步
-      启用[`📺 TV`](./apple-tv)模块
+      启用[`📺 TVKit`](./apple-tv)模块
       打开`TV`app (app又名: `TV`或`视频`)
 
       ### 第 2 步
@@ -53,7 +53,7 @@ import _Footer from "./_Footer.md";
 * 基础: 直接使用
   * 采用[默认配置](#默认设置)
 * 进阶: 配合`Loon`设置面板、`Surge`参数设置功能或[官网偏好面板](./preferences)进行个性化设置
-  * 提供一定的自定义设置，如内置规则的`分流策略`选择、`国家或地区代码`选择等
+  * 提供品牌选择、各品牌语言与地区预设、配置存储来源和日志等级等设置
 * 高级: 配合`BoxJs`及订阅使用
   <details>
   <summary>ℹ️ 用前须知：使用`BoxJs`进行配置将被视为专业用户，官方不受理因使用`BoxJs`配置导致的各种问题</summary>
@@ -63,36 +63,31 @@ import _Footer from "./_Footer.md";
   2. 在`BoxJs`的配置面板中进行个性化设置:
     1. 浏览器访问[BoxJs.com](http://boxjs.com)
     2. 在[`应用`](http://boxjs.com/#/app)页面点开` iRingo`折叠
-    3. 在[`📺 TV`](http://boxjs.com/#/app/iRingo.TVKit)根据需要填写您的设置信息
+    3. 在[`📺 TVKit`](http://boxjs.com/#/app/iRingo.TVKit)根据需要填写您的设置信息
   </details>
 
 ## 功能列表
-* 混合区域支持
-  * 默认混合账号所在区(`立即观看`、`电影`)，新加坡(`tv+`、`原创内容`、`搜索`、`人物`)，美国(`电视节目`、`体育节目`、`儿童`)三个地区的内容
-    * 港澳台地区账号，拥有tv+订阅的，可以收看美区tv+的`体育节目`直播内容（如最新内置的MLB联赛直播）
-    * 转区的账号，可以通过修改`影片详情页`观看之前所在地区购买的电影等内容（如A区购买的电影，在B区未上架）
-    * 语言和字幕有地区限制的内容，可以通过修改`影片详情页`观看中文字幕的版本（如某账号在美区购买电影无中字，但是同ID的影片在港澳台地区提供中字，可以通过将`影片详情页`改为港澳台后播放获得中文字幕）
-* 多语言支持
-  * 底部标签栏与栏目入口语言自适应（目前仅适配`简体中文`、`繁体中文`、`英语`，如需更多语言适配请PR或提供翻译文本）
-  * 影片详情页语言自动回退
-    * 可自定义语言优先级，默认顺序为`简体中文（新加坡）` => `繁体中文（台湾）` => `英语（美国）`
-* 解除客户端平台限制
-  * 为macOS、Android TV、Web版`TV app`启用第三方供应商(如: Disney+,Prime Video等)影片库和服务集成
-* 硬件及平台
+* 品牌与首页
+  * 默认补入 Apple TV、F1、MLS 和 Lumen，可通过 `Brands` 自选启用的品牌；全部取消选择即可关闭额外品牌注入。
+  * F1 和 MLS 提供 Watch Now 体育导航入口及首页品牌卡片。
+  * Lumen 支持频道入口和影视搜索；填写 `LumenKey` 可启用搜索鉴权，留空仍可使用频道入口。
+  * 注入时保留原站已有导航、卡片及顺序。
+* 语言与地区
+  * `Locale.Default` 设置非品牌请求的默认语言与地区。
+  * Apple TV、F1 和 MLS 支持独立的 `Locale.*` 预设；`INHERIT` 跟随默认设置，`AUTO` 保留原请求。
+  * Lumen 使用 `Locale.Default`，不设独立品牌预设。
+* 播放与第三方集成
+  * 可为 macOS、Android TV 和 Web 版 TV app 启用第三方供应商影片库与服务集成。
+  * 可绕过播放列表域名的 SSL 证书固定校验，以配合 DualSubs 的双语字幕功能。
+* 配置与平台
+  * 支持官网偏好面板、模块参数和 BoxJs 配置。
+  * `Storage` 可选择 `PersistentStore`、`Argument` 或 `database` 配置来源。
   - [x] macOS
   - [x] iPad
   - [x] iPhone
-  - [x] Apple TV (需Surge for macOS的`网关模式`或Loon的`代理服务器`等) 
-  - [ ] Android TV (需Surge for macOS的`网关模式`或Loon的`代理服务器`等) (Android TV效果待测试，不确定是否可用)
-  - [ ] Web(待测试，不确定是否可用)
-* 分类页面
-  - [x] 立即观看
-  - [x] TV+（iOS/iPadOS版客户端为`原创内容`）
-  - [x] 商店 (`电影`、`电视节目`为`商店`二级菜单)
-  - [x] 体育节目 (macOS版客户端无关注「喜爱的球队」功能和显示比分功能)
-  - [x] 儿童 (iOS版客户端为`立即观看`二级菜单)
-  - [x] 资料库
-  - [x] 搜索
+  - [x] Apple TV（需 Surge for macOS 的`网关模式`或 Loon 的`代理服务器`等）
+  - [ ] Android TV（效果待测试）
+  - [ ] Web（效果待测试）
 
 ## 安装链接
 

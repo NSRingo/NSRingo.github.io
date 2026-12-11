@@ -86,7 +86,7 @@ export default defineConfig({
           repo: "NSRingo/Siri",
         },
         {
-          title: "📺 TV",
+          title: "📺 TVKit",
           routePath: "apple-tv",
           repo: "NSRingo/TVKit",
         },

@@ -8,11 +8,11 @@
       "layout": "grid",
       "items": [
         {
-          "name": "TV",
+          "name": "TVKit",
           "icon": {
             "src": "assets/TV.png"
           },
-          "module": "TV"
+          "module": "TVKit"
         }
       ]
     },

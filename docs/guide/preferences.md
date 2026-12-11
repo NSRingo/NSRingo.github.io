@@ -1,13 +1,13 @@
 # ⚙️ 偏好面板
 
-iRingo 的[偏好面板](https://nsringo.github.io/preferences/)用于配置已安装的 TV 模块，无需安装 BoxJs。面板使用 [PreferencePanes 配置模板](https://github.com/NSNanoCat/PreferencePanes)。
+iRingo 的[偏好面板](https://nsringo.github.io/preferences/)用于配置已安装的 TVKit 模块，无需安装 BoxJs。面板使用 [PreferencePanes 配置模板](https://github.com/NSNanoCat/PreferencePanes)。
 
 ## 进入设置页面
 
-1. 安装并启用 [TV](./apple-tv) 模块，确保当前版本提供面板配置和本机存储 API。
+1. 安装并启用 [TVKit](./apple-tv) 模块，确保当前版本提供面板配置和本机存储 API。
 2. 在安装模块的设备上保持代理工具运行，确认模块已启用。模块会将 `nsringo.github.io` 纳入 HTTPS 解密范围，用于面板配置和本机存储 API，无需另行添加该域名。
 3. 点击官网导航栏的「偏好面板」，也可直接用浏览器打开 <https://nsringo.github.io/preferences/>。
-4. 选择显示版本号的 TV 入口进入面板。修改选项后自动保存，重新进入可核对已保存的值。
+4. 选择显示版本号的 TVKit 入口进入面板。修改选项后自动保存，重新进入可核对已保存的值。
 
 设置保存在当前代理工具的持久化存储中，与 BoxJs 共用原有设置。更换设备或代理工具后，设置不会自动同步。TV app 内没有设置入口。
 

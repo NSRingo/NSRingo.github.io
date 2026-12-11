@@ -35,8 +35,8 @@ features:
       link: /guide/Siri/siri
 
     - iconKey: AppleTV
-      title:  TV
-      details: <div class="text-center">自定义 TV app<br>自选启用的板块和语言<br>获取跨地区栏目及内容</div>
+      title:  TVKit
+      details: <div class="text-center">自定义 TV app<br>自选品牌入口和首页卡片<br>配置各品牌语言与地区</div>
       link: /guide/apple-tv
 
     - iconKey: News

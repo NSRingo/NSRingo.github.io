@@ -78,6 +78,13 @@ import _Footer from "./_Footer.md";
   - [ ] Android TV（效果待测试）
   - [ ] Web（效果待测试）
 
+## 默认设置
+* `Brands`：Apple TV、F1、MLS、Lumen。
+* `Locale.Default`：`AUTO`；Apple TV 为 `zh-Hans-SG`，F1 为 `en-US`，MLS 为 `INHERIT`。
+* `ThirdParty`：关闭；`isWorkaroundSSLPinning`：开启。
+* `LumenKey`：留空，跳过 Lumen 影视搜索；频道入口不受影响。
+* `Storage`：`PersistentStore`；`LogLevel`：`WARN`。
+
 ## 安装链接
 
 <ModuleInstall urlPrefix="https://github.com/NSRingo/TVKit/releases/latest/download/">
@@ -173,62 +180,8 @@ import _Footer from "./_Footer.md";
   </ModuleInstall.Tab>
 </ModuleInstall>
 
-## [更新日志](/changelog/apple-tv)
-* v3.0.0
-  * 优化与修复
-    1. 重构代码
-    2. 修复bug
-* v2.1.0-request
-  * 优化与修复
-    1. 优化域名匹配方法，精简逻辑和代码量
-* v2.0.8-request
-  * 优化与修复
-    1. 补充`搜索`页面匹配规则
-    2. 补充`其他`页面匹配规则
-    3. 补充`原创内容`页面匹配规则
-    4. 修复`语言代码`数据库
-* v2.0.7-request
-  * 优化与修复
-    1. 补充`频道`页面匹配规则
-    2. 更新`标签页`标题数据库
-    3. 更新`模块`匹配规则和图标
-    4. 补充`其他`页面匹配规则
-* v2.0.3-response
-  * 更新功能
-    1. 新增`标签栏`与`板块入口`按钮语言自适应更改功能
-* v2.0.6-request
-  * 优化与修复
-    1. 增加`语言代码`数据库
-    2. 增加`语言代码`改写功能
-    3. 补充`影片详情`页面匹配规则
-* v2.0.5-request
-  * 优化与修复
-    1. 补充`原创内容`页面匹配规则
-    2. 补充`体育节目`页面匹配规则
-    3. 新增`搜索`页面匹配规则
-    4. 新增`待播清单`页面匹配规则
-    5. 补充`频道`页面匹配规则
-* v2.0.4-request
-  * 优化与修复
-    1. 修复`地区代码`的`自动`选项
-    2. 修复`待播清单`页面匹配规则
-    3. 补充`喜爱`功能匹配规则
-    4. 补充`人物`页面匹配规则
-    5. 补充`其他`页面匹配规则
-* v2.0.3-request
-  * 优化与修复
-    1. 新增`商店代码`数据库
-    2. 新增`商店代码`修改功能
-* v2.0.1
-  * 更新功能
-    1. 新增BoxJs面板支持，可以精确控制`TV app`功能
-    2. 增加开启第三方影片库功能
-    3. 增加自定义板块与栏目入口功能
-    4. 增加自定义每个板块与栏目地区功能
-    5. 其他新增设置项，详见BoxJs设置面板
-  * 优化与修复
-    1. 采用全新的环境变量设置(setENV)功能来存储设置、缓存和配置
-    2. 支持全新的argument配置方法，支持深路径配置写入
-    3. 采用`请求`与`回复`脚本分离的设计方式，缩短运行时间
+## 更新日志
+
+完整更新日志请查看 [TVKit Changelog](/changelog/apple-tv)。
 
 <_Footer />

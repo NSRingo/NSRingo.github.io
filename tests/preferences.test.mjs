@@ -3,7 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 test('both deployment channels copy the framework unchanged and package only provided content', async () => {
-  const templateSource = process.env.PREFERENCE_PANES_HOME ?? 'https://github.com/NSNanoCat/PreferencePanes/releases/download/v1.3.3/home.html';
+  const templateSource = process.env.PREFERENCE_PANES_HOME ?? 'https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/home.html';
   let template;
   if (templateSource.startsWith('https://')) {
     const response = await fetch(templateSource);

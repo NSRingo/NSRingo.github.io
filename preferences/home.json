@@ -13,6 +13,13 @@
             "src": "assets/TV.png"
           },
           "module": "TVKit"
+        },
+        {
+          "name": "WeatherKit",
+          "icon": {
+            "src": "assets/Weather.png"
+          },
+          "module": "WeatherKit"
         }
       ]
     },

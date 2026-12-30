@@ -1,23 +1,23 @@
 # ⚙️ 偏好面板
 
-iRingo 的[偏好面板](https://nsringo.github.io/preferences/)用于配置已安装的 TVKit 模块，无需安装 BoxJs。面板使用 [PreferencePanes 配置模板](https://github.com/NSNanoCat/PreferencePanes)。
+iRingo 的[偏好面板](https://nsringo.github.io/preferences/)用于配置已安装的 TVKit 和 WeatherKit 脚本模块，无需安装 BoxJs。面板使用 [PreferencePanes 配置模板](https://github.com/NSNanoCat/PreferencePanes)。
 
 ## 进入设置页面
 
-1. 安装并启用 [TVKit](./apple-tv) 模块，确保当前版本提供面板配置和本机存储 API。
+1. 安装并启用 [TVKit](./apple-tv) 或 [WeatherKit](./Weather/weather-kit) 脚本模块。WeatherKit 请使用支持面板的开发版，v4.1.0 正式版和纯 Rewrite 订阅不提供面板。
 2. 在安装模块的设备上保持代理工具运行，确认模块已启用。模块会将 `nsringo.github.io` 纳入 HTTPS 解密范围，用于面板配置和本机存储 API，无需另行添加该域名。
 3. 点击官网导航栏的「偏好面板」，也可直接用浏览器打开 <https://nsringo.github.io/preferences/>。
-4. 选择显示版本号的 TVKit 入口进入面板。修改选项后自动保存，重新进入可核对已保存的值。
+4. 选择显示版本号的模块入口进入面板。修改选项后自动保存，重新进入可核对已保存的值。
 
-设置保存在当前代理工具的持久化存储中，与 BoxJs 共用原有设置。更换设备或代理工具后，设置不会自动同步。TV app 内没有设置入口。
+设置保存在当前代理工具的持久化存储中，与 BoxJs 共用原有设置。更换设备或代理工具后，设置不会自动同步。TV 和天气 app 内没有设置入口。
 
 入口显示「未安装」或无法打开时，请检查模块是否已更新并启用、浏览器流量是否经过该代理工具，以及 `nsringo.github.io` 的 HTTPS 解密是否正常。仅打开网页不能代替安装模块。
 
 ## 配置来源与优先级
 
-默认采用「持久化存储优先」（`Storage=PersistentStore`）：在线面板或 BoxJs 保存的设置优先，其次使用模块参数，最后回退到脚本默认值。
+支持面板的新版模块默认采用「持久化存储优先」（`Storage=PersistentStore`）：在线面板或 BoxJs 保存的设置优先，其次使用模块参数，最后回退到脚本默认值。
 
-如需优先使用模块参数，请在代理工具的模块参数中将「储存配置类型」设为 `Argument`。旧安装中已保存的配置类型不会随模块更新自动改变；使用在线面板前，请确认其为 `PersistentStore`。
+如需优先使用模块参数，请在代理工具的模块参数中将「储存配置类型」设为 `Argument`。旧安装中已保存的配置类型不会随模块更新自动改变。若选择 `database`，仅脚本默认值生效。使用在线面板前，请确认配置类型为 `PersistentStore`。
 
 ## 使用 BoxJs 配置
 

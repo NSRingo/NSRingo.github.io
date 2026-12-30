@@ -42,6 +42,15 @@ import Footer from "../_Footer.md";
 :::
 
 ## 配置方法
+
+### 官网偏好面板
+
+启用支持面板的开发版脚本模块，保持代理工具运行并开启 HTTPS 解密。模块已声明 `nsringo.github.io`，无需单独安装 BoxJs。用同一设备打开[官网偏好面板](https://nsringo.github.io/preferences/)，选择显示版本号的 WeatherKit，修改后自动保存。详见[偏好面板指南](../preferences)。
+
+v4.1.0 正式版和纯 Rewrite 订阅不支持面板。开发版 Loon 用户请用下方的 `.lpx` 地址替换旧的 `.plugin` 订阅，避免重复启用。
+
+### 其他配置方式
+
 * 基础: 直接使用
   * 采用[默认配置](#正式版模块默认设置)
 * 进阶: 配合`Loon`设置面板或`Surge`参数设置功能进行个性化设置
@@ -60,7 +69,9 @@ import Footer from "../_Footer.md";
 
 :::info ℹ️ 配置优先级
 
-正式版模块的`Storage`默认为`Argument`：优先使用模块参数，模块未提供的设置才从 BoxJs 读取。需要只使用 BoxJs 配置时，请将模块参数中的`Storage`改为`PersistentStore`。
+支持面板的新版模块默认使用 `Storage=PersistentStore`。偏好面板与 BoxJs 共用一份设置，未设置的选项依次采用模块参数和脚本默认值。
+
+v4.1.0 正式版默认使用 `Argument`，模块参数优先。旧安装如果保留了这个值，请在模块参数中切换为 `PersistentStore`。`database` 仅使用脚本默认值。配置来源只能通过模块参数选择。
 
 :::
 
@@ -71,9 +82,9 @@ import Footer from "../_Footer.md";
 
 :::
 
-## BoxJs 设置说明
+## 偏好面板与 BoxJs 设置说明
 
-BoxJs 使用完整配置，提供 10 个数据集和 21 个可见设置；正式版模块参数只暴露其中 6 个已支持的数据集与常用设置。
+偏好面板与 BoxJs 使用完整配置，提供 10 个数据集和 21 个可见设置；正式版模块参数只暴露其中 6 个已支持的数据集与常用设置。
 
 ### 数据集与天气
 
@@ -178,6 +189,33 @@ BoxJs 使用完整配置，提供 10 个数据集和 21 个可见设置；正式
   * 支持德国 LQI、美国与中国 InstantCast、加拿大及香港 AQHI 等算法
 
 ## 安装链接
+
+### 开发版脚本模块
+
+开发版支持官网偏好面板。请按代理工具选择一个订阅。
+
+<ModuleInstall urlPrefix="https://gist.githubusercontent.com/VirgilClyne/862db28df04be7523476d10b61b128f2/raw/">
+  <ModuleInstall.Tab type="loon">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.lpx" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="surge">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.sgmodule" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="stash">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.stoverride" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="egern">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.yaml" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="qx">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.snippet" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="shadowrocket">
+    <ModuleInstall.Item url="iRingo.WeatherKit.dev.srmodule" />
+  </ModuleInstall.Tab>
+</ModuleInstall>
+
+### 正式版脚本模块
 
 <ModuleInstall urlPrefix="https://github.com/NSRingo/WeatherKit/releases/latest/download/">
   <ModuleInstall.Tab type="loon">

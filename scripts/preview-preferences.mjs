@@ -31,29 +31,16 @@ const execute = (script, request) =>
 async function configResponse(resource) {
   const url = new URL(resource.url);
   const panel = url.pathname.slice('/api/'.length);
-  if (panel !== 'TV') return { status: 404, headers: {}, body: '' };
-  let body;
+  if (panel !== 'TVKit' && panel !== 'WeatherKit') return { status: 404, headers: {}, body: '' };
+  const directory = panel === 'TVKit' ? 'TV' : 'WeatherKit';
+  const filename = channel === 'dev' ? 'config.dev.bundle.js' : 'config.bundle.js';
   try {
-    body = await readFile(
-      path.resolve(
-        import.meta.dirname,
-        `../../TV/dist/iRingo.TVKit${channel === 'dev' ? '.dev' : ''}.PreferencePanes.json`,
-      ),
-      'utf8',
-    );
+    const script = await readFile(path.resolve(import.meta.dirname, '../../', directory, 'dist', filename), 'utf8');
+    return execute(script, resource);
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
     return { status: 404, headers: {}, body: '' };
   }
-  return {
-    status: 200,
-    headers: {
-      'Content-Type': 'application/json',
-      'X-PreferencePanes-Version': `local.${channel}`,
-      'Cache-Control': 'no-store',
-    },
-    body: resource.method === 'HEAD' ? '' : body,
-  };
 }
 
 const server = http.createServer(async (request, reply) => {

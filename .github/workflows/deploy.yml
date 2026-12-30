@@ -43,7 +43,9 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.PACKAGE_READ_TOKEN }}
       - name: Build with Rspress
         run: |
+          pnpm run preferences:check
           pnpm run build
+          pnpm run preferences:test
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

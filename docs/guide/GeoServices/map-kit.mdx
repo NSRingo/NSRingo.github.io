@@ -218,6 +218,33 @@ iOS 15.1起，`指南针`的`海拔与经纬度`受`动态(Dynamic)配置文件`
   * `dev.mapkit.pages.dev`: 开发版 Pages
   * `mapkit.nanocat.cloud`: Worker 版（需要代理）
 
+## 开发版偏好面板
+
+在支持改写地图请求的系统上，安装开发版脚本模块后，打开[偏好面板](https://nsringo.github.io/preferences/)，选择第二项「MapKit」。新安装默认使用持久化配置。已选择 `Argument` 的用户如需优先读取面板设置，请将配置类型改为 `PersistentStore`。
+
+开发版 Loon 订阅已迁移至 `.lpx`，原 `.dev.plugin` 用户请重新订阅。下方 v4.7.0-beta1 和 Rewrite 版不提供面板。
+
+<ModuleInstall urlPrefix="https://gist.githubusercontent.com/VirgilClyne/b7524906119fa250bc933cc9a08e939a/raw/">
+  <ModuleInstall.Tab type="loon">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.lpx" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="surge">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.sgmodule" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="qx">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.snippet" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="shadowrocket">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.srmodule" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="stash">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.stoverride" />
+  </ModuleInstall.Tab>
+  <ModuleInstall.Tab type="egern">
+    <ModuleInstall.Item url="iRingo.MapKit.dev.yaml" />
+  </ModuleInstall.Tab>
+</ModuleInstall>
+
 ## 安装链接（v4.7.0-beta1）
 
 <ModuleInstall urlPrefix="https://github.com/NSRingo/MapKit/releases/download/v4.7.0-beta1/">

@@ -15,6 +15,13 @@
           "module": "WeatherKit"
         },
         {
+          "name": "MapKit",
+          "icon": {
+            "src": "assets/Maps.png"
+          },
+          "module": "MapKit"
+        },
+        {
           "name": "TVKit",
           "icon": {
             "src": "assets/TV.png"

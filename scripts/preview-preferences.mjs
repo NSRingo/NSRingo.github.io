@@ -31,8 +31,8 @@ const execute = (script, request) =>
 async function configResponse(resource) {
   const url = new URL(resource.url);
   const panel = url.pathname.slice('/api/'.length);
-  if (panel !== 'TVKit' && panel !== 'WeatherKit') return { status: 404, headers: {}, body: '' };
-  const directory = panel === 'TVKit' ? 'TV' : 'WeatherKit';
+  if (!['WeatherKit', 'MapKit', 'TVKit'].includes(panel)) return { status: 404, headers: {}, body: '' };
+  const directory = panel === 'TVKit' ? 'TV' : panel;
   const filename = channel === 'dev' ? 'config.dev.bundle.js' : 'config.bundle.js';
   try {
     const script = await readFile(path.resolve(import.meta.dirname, '../../', directory, 'dist', filename), 'utf8');

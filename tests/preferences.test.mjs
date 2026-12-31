@@ -40,6 +40,7 @@ test('both deployment channels copy the framework unchanged and package only pro
 test('the homepage lists TVKit and WeatherKit once with their own icons', async () => {
   const config = JSON.parse(await readFile(new URL('../preferences/home.json', import.meta.url), 'utf8'));
   const modules = config.sections.flatMap(section => section.items).filter(item => item.module);
+  assert.ok(modules.findIndex(item => item.module === 'WeatherKit') < modules.findIndex(item => item.module === 'TVKit'));
   for (const [module, icon] of [['TVKit', 'TV.png'], ['WeatherKit', 'Weather.png']]) {
     assert.deepEqual(modules.filter(item => item.module === module).map(item => item.icon.src), [`assets/${icon}`]);
   }

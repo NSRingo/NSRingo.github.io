@@ -8,18 +8,18 @@
       "layout": "grid",
       "items": [
         {
-          "name": "TVKit",
-          "icon": {
-            "src": "assets/TV.png"
-          },
-          "module": "TVKit"
-        },
-        {
           "name": "WeatherKit",
           "icon": {
             "src": "assets/Weather.png"
           },
           "module": "WeatherKit"
+        },
+        {
+          "name": "TVKit",
+          "icon": {
+            "src": "assets/TV.png"
+          },
+          "module": "TVKit"
         }
       ]
     },
